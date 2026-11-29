@@ -8,21 +8,27 @@
   let count=0, active=true;
   const tick=()=>{ count++; if(active) requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
-  await wait(2000);
-  console.log('WARMUP '+JSON.stringify({frames:count, visibility:document.visibilityState, time:document.timeline.currentTime}));
+  for (let step=0;step<30;step++) {
+    const lastCount=count; await wait(500);
+    if(document.visibilityState==='visible' && document.hasFocus() && count-lastCount>=8) break;
+  }
+  console.log('WARMUP '+JSON.stringify({frames:count, focus:document.hasFocus(), visibility:document.visibilityState, time:document.timeline.currentTime}));
   assert(count>=5, 'Android screen draw loop unavailable during startup');
   const scenes = [...document.querySelectorAll('.specimen')];
   const sample = async (scene, mode) => {
     const layer = scene.querySelector('.motion-layer');
     const values = [], positions = [], timeline=[], frameCounts=[];
-    for(let i=0; i<14; ++i) {
-      await wait(100);
+    const started=performance.now(); let previous=-1;
+    while(performance.now()-started<3800 && values.length<120) {
+      await wait(25);
+      if(count===previous && values.length) continue;
+      previous=count;
       values.push(getComputedStyle(layer).transform);
       positions.push(scrollY);
       timeline.push([document.timeline.currentTime,...layer.getAnimations().map(a=>[a.currentTime,a.playState])]);
       frameCounts.push(count);
     }
-    console.log('FRAMES '+ mode +' '+ scene.className +' '+ JSON.stringify({values,positions,timeline,frameCounts}));
+    const delta=new Set(values).size; if(delta>=3){console.log('MOTION '+mode+' '+scene.className+' '+JSON.stringify({unique:delta, sample:[...new Set(values)].slice(0,4),scroll:[...new Set(positions)]}));} else console.log('FRAMES '+ mode +' '+ scene.className +' '+ JSON.stringify({values,positions,timeline,frameCounts}));
     assert(new Set(values).size >= 3, 'transform failed to advance '+mode+' '+scene.className);
     assert(new Set(positions).size === 1, 'scroll moved during frames');
   };

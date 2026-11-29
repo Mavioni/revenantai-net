@@ -11,7 +11,7 @@ public class Main extends Activity {
     setShowWhenLocked(true);
     setTurnScreenOn(true);
     getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-    getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
+    getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_FULLSCREEN);
     WebView v = new WebView(this);
     v.getSettings().setJavaScriptEnabled(true);
     v.getSettings().setUseWideViewPort(true);
@@ -27,6 +27,8 @@ public class Main extends Activity {
       }
     });
     setContentView(v);
+    v.setFocusableInTouchMode(true);
+    v.requestFocus();
     v.loadUrl("file:///android_asset/index.html");
   }
 }

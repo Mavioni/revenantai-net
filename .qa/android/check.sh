@@ -2,6 +2,9 @@ set -euo pipefail
 adb shell getprop ro.build.version.release
 adb shell getprop ro.product.model
 adb shell dumpsys webviewupdate | head -30
+adb shell wm size 420x860
+adb shell wm density 160
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb install -r /tmp/revqa/qa.apk
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
@@ -10,8 +13,10 @@ adb shell svc power stayon true
 adb shell settings put system screen_off_timeout 1800000
 adb shell dumpsys power | grep -E 'Wakefulness=|Display Power:' || true
 adb shell settings put global animator_duration_scale 1
+sleep 10
 adb logcat -c
 adb shell am start -W net.revenantai.qa/.Main
+adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
 trap 'adb logcat -d -s MotionQA:I AndroidRuntime:E' EXIT
 tapped=0
 for i in $(seq 1 100); do
