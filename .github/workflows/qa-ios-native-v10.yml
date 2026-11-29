@@ -1,0 +1,21 @@
+name: iOS Simulator mobile animation verification
+on:
+  push:
+    branches: [qa/ios-simulator-motion-v10]
+permissions:
+  contents: read
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Boot iPhone and verify offline release in native WKWebView
+        run: bash qa/ios/run.sh
+      - name: Keep measured frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-motion-frames
+          path: ${{ runner.temp }}/result.json
+          if-no-files-found: ignore
