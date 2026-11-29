@@ -1,8 +1,8 @@
-name: Verify mobile artwork motion
+name: Verify live phone hero and process motion
 on:
   push:
     branches:
-      - qa/mobile-motion-v10
+      - qa/mobile-hero-process-live
 permissions:
   contents: read
 jobs:
@@ -22,5 +22,5 @@ jobs:
           persist-credentials: false
       - name: Install matching browser driver
         run: npm install --prefix /tmp/revenant-browser-qa --no-audit --no-fund --ignore-scripts playwright@1.56.1
-      - name: Check entry, reversal and reduced-motion replay
-        run: node .github/qa/mobile-motion.cjs ${{ matrix.engine }}
+      - name: Check hero frames, process taps and reduced motion
+        run: node .github/qa/live-hero.cjs ${{ matrix.engine }}
