@@ -47,6 +47,11 @@ document.querySelector('#copy').addEventListener('click', async () => {
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+function onMotionPreferenceChange(listener) {
+  if (motionPreference.addEventListener) motionPreference.addEventListener('change', listener);
+  else motionPreference.addListener(listener);
+}
+
 // Keep native summary keyboard activation and immediate disclosure without JavaScript.
 for (const stage of document.querySelectorAll('.stage')) {
   const summary = stage.querySelector('summary');
@@ -73,7 +78,7 @@ for (const stage of document.querySelectorAll('.stage')) {
       movement = undefined;
     };
   });
-  motionPreference.addEventListener('change', () => {
+  onMotionPreferenceChange(() => {
     if (motionPreference.matches && movement) movement.finish();
   });
 }
@@ -152,11 +157,47 @@ function configureMotion() {
   window.addEventListener('resize', invalidateLayout);
   window.addEventListener('pageshow', invalidateLayout);
   if ('ResizeObserver' in window) {
-    sizeObserver ??= new ResizeObserver(invalidateLayout);
+    if (!sizeObserver) sizeObserver = new ResizeObserver(invalidateLayout);
     sizeObserver.observe(document.body);
     sizeObserver.observe(document.querySelector('.stage-list'));
   }
 }
 
 configureMotion();
-motionPreference.addEventListener('change', configureMotion);
+onMotionPreferenceChange(configureMotion);
+
+const illustrations = document.querySelectorAll('.hero-art, .specimen');
+let entranceObserver;
+
+function playIllustration(scene) {
+  if (scene.classList.contains('motion-playing')) {
+    scene.classList.remove('motion-playing');
+    // Commit the resting frame before restarting the same CSS keyframes.
+    void scene.offsetWidth;
+  }
+  scene.classList.add('motion-playing');
+}
+
+function configureEntrances() {
+  if (entranceObserver) entranceObserver.disconnect();
+  illustrations.forEach(scene => scene.classList.remove('motion-playing'));
+  if (motionPreference.matches || document.hidden || !('IntersectionObserver' in window)) return;
+
+  entranceObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) entry.target.classList.remove('motion-playing');
+      else if (entry.intersectionRatio >= .3 && !entry.target.classList.contains('motion-playing')) {
+        playIllustration(entry.target);
+      }
+    }
+  }, {threshold: [0, .3]});
+  illustrations.forEach(scene => entranceObserver.observe(scene));
+}
+
+for (const button of document.querySelectorAll('[data-replay]')) {
+  button.hidden = false;
+  button.addEventListener('click', () => playIllustration(button.closest('.specimen')));
+}
+configureEntrances();
+onMotionPreferenceChange(configureEntrances);
+document.addEventListener('visibilitychange', configureEntrances);
