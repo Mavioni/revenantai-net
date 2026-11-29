@@ -18,7 +18,7 @@ const server = http.createServer(async (req, res) => {
 
 async function snapshot(art) {
   return art.evaluate(node => ({
-    at: scrollY,
+    at: scrollY,hidden:document.hidden,prefers:matchMedia('(prefers-reduced-motion: reduce)').matches,ready:node.querySelector('[data-replay]')?.hidden,rootClass:document.documentElement.className,cls:node.className,animationNames:[...node.querySelectorAll('.motion-layer')].map(el=>getComputedStyle(el).animationName),top:Math.round(node.getBoundingClientRect().top),height:Math.round(node.getBoundingClientRect().height),vh:innerHeight,
     transforms: Array.from(node.querySelectorAll('.motion-layer'), el => getComputedStyle(el).transform),
     animations: node.getAnimations({subtree:true}).filter(a=>a.playState==='running').length
   }));
@@ -47,8 +47,9 @@ async function checkDevice(engine, deviceName) {
     const context = await browser.newContext({...devices[deviceName],reducedMotion:'no-preference'});
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror',err=>errors.push(err.message));
+    page.on('pageerror',err=>{console.error('PAGE_ERROR',err.message,err.stack);errors.push(err.message)});
     const url = 'http://127.0.0.1:' + server.address().port;
+    page.on('console',message=>{if(message.type()==='error')console.error('PAGE_CONSOLE',message.text())});
     await page.goto(url);
     const arts=page.locator('.specimen');
     assert.equal(await arts.count(),3);
@@ -66,7 +67,7 @@ async function checkDevice(engine, deviceName) {
     await context.close();
     const reduced=await browser.newContext({...devices[deviceName],reducedMotion:'reduce'});
     const still=await reduced.newPage();
-    still.on('pageerror',err=>errors.push(err.message));
+    still.on('pageerror',err=>{console.error('PAGE_ERROR',err.message,err.stack);errors.push(err.message)});
     await still.goto(url);
     const reducedArt=still.locator('.specimen').first();
     await park(reducedArt);
