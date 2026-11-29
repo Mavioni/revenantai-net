@@ -14,8 +14,8 @@
   <meta property="og:image:alt" content="A spiral of green glass inspired by the Revenant A.I. mark">
   <link rel="canonical" href="https://revenantai.net/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-  <link rel="stylesheet" href="./site.css?v=7">
-  <script src="./site.js?v=7" defer></script>
+  <link rel="stylesheet" href="./site.css?v=8">
+  <script src="./site.js?v=8" defer></script>
 </head>
 <body>
   <div class="reading-line" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
         <img src="./mark.svg?v=3" alt="" width="42" height="42"><span>Revenant ai</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="#services">Services</a><a href="#process">Process</a><a href="#about">About</a>
+        <a href="#services">Services</a><a href="#process">Process</a><a href="#workflow">Examples</a><a href="#about">About</a>
       </nav>
       <a class="button button-outline mast-action" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
     </div>
@@ -102,33 +102,57 @@
             <div class="stage-clip"><div class="stage-body"><h3>Connect the tools and train the team</h3><p>Once you approve the pilot, we connect the agreed systems, train the people who will use them, and walk through how to review errors or switch back to the manual process.</p><p><strong>You receive</strong> The agreed integration, a handoff guide, and a named owner on your team for day-to-day review.</p></div></div>
           </details>
       </div>
-      <section class="workbench" aria-labelledby="workbench-title" id="workflow">
-        <header class="bench-head">
-          <p class="eyebrow"><span></span> Interactive example</p>
-          <h3 id="workbench-title">Take the reviewer’s seat.</h3>
-          <p>Compare a sample request with an AI draft, then choose the next step. These fictional examples use prepared responses.</p>
+    </section>
+
+    <section class="examples-section" id="workflow" aria-labelledby="examples-title">
+      <div class="shell">
+        <header class="examples-head">
+          <div><p class="eyebrow"><span></span> Examples</p><h2 id="examples-title">What AI can take<br>off <em>your desk.</em></h2></div>
+          <p>Three illustrated workflows we can build around your business. Each uses sample documents to show what the software prepares and where your team makes the call.</p>
         </header>
-        <fieldset class="case-picker" hidden>
-          <legend>Choose a workflow</legend>
-          <label><input type="radio" name="workflow-case" value="quote" checked><span>Customer inquiry</span></label>
-          <label><input type="radio" name="workflow-case" value="handbook"><span>Staff question</span></label>
-          <label><input type="radio" name="workflow-case" value="invoice"><span>Invoice intake</span></label>
-        </fieldset>
-        <div class="case-papers">
-          <article class="case-source"><p class="paper-label">Source material</p><h4 id="case-source">Website inquiry</h4><p class="case-document" id="case-input">“Could you paint our six-room office next Friday? We need a price before we can book.”</p></article>
-          <article class="case-draft"><p class="paper-label">AI output</p><h4>Draft for review</h4><p class="case-document" id="case-draft">“Thanks for reaching out. Could you send approximate room sizes and let us know when the office is available for a walkthrough? We’ll check the schedule and prepare an estimate.”</p><p class="case-note" id="case-note">The room count is known. Surface area, site access, and crew availability still need confirmation.</p></article>
-        </div>
-        <div class="case-review" hidden>
-          <h4 id="case-question">What should the estimator do?</h4>
-          <div class="decision-actions" role="group" aria-labelledby="case-question">
-            <button type="button" data-decision="0" aria-pressed="false">Send the follow-up</button>
-            <button type="button" data-decision="1" aria-pressed="false">Promise a Friday start</button>
+
+        <article class="exhibit inquiry-exhibit" data-scene="exhibit">
+          <div class="exhibit-copy">
+            <p class="exhibit-type">Web development &amp; customer intake</p>
+            <h3>Give every inquiry a useful first reply.</h3>
+            <p>A website form collects the job details. AI pulls out what the customer needs and drafts a follow-up for the missing pieces. Your estimator opens the request and reply together, checks availability, and sends it.</p>
+            <p class="exhibit-delivery"><strong>What we build</strong> A custom request form, a lead inbox, and editable reply drafts.</p>
+            <a class="research-link" href="https://academic.oup.com/qje/article/140/2/889/7990658">Research on AI-assisted replies <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="decision-result" role="status"></p>
-        </div>
-        <p class="case-measure"><strong>What we’d measure</strong> <span id="case-measure">Time to first reply and how often an estimator edits the draft.</span></p>
-      </section>
-      <a class="quiet-link service-link process-cta" data-service="AI consulting" href="#contact">Discuss an AI pilot <span aria-hidden="true">↗</span></a>
+          <div class="specimen mail-scene">
+            <div class="mail-in"><p class="artifact-label">Incoming website request</p><p>“We need new signs for two storefronts before our May opening. Can you quote it?”</p></div>
+            <div class="mail-out"><p class="artifact-label">Reply draft</p><p>“Could you send <mark>the sign dimensions and a photo of each storefront</mark>? We’ll use those to prepare your estimate.”</p></div>
+          </div>
+        </article>
+
+        <article class="exhibit knowledge-exhibit" data-scene="exhibit">
+          <div class="exhibit-copy">
+            <p class="exhibit-type">Internal tools &amp; knowledge search</p>
+            <h3>Find the answer in your own handbook.</h3>
+            <p>An employee asks a question in everyday language. The assistant finds the relevant passage in the manuals they can access and links back to it. If the manual leaves a gap, the question goes to a supervisor.</p>
+            <p class="exhibit-delivery"><strong>What we build</strong> A searchable staff portal with document permissions and source-linked answers.</p>
+            <a class="research-link" href="https://www.morganstanley.com/press-releases/key-milestone-in-innovation-journey-with-openai">How Morgan Stanley uses internal search <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="specimen book-scene">
+            <div class="book-page"><p class="artifact-label">Receiving handbook · §3.2</p><p class="book-quote">“Record the quantity received and <mark>photograph the packing slip</mark> before closing a short delivery.”</p></div>
+            <div class="source-answer"><p class="artifact-label">Staff question</p><p>Two cartons are missing. What do I record?</p><p class="sourced-answer">Enter the actual count and photograph the slip. <span>§3.2</span></p></div>
+          </div>
+        </article>
+
+        <article class="exhibit invoice-exhibit" data-scene="exhibit">
+          <div class="exhibit-copy">
+            <p class="exhibit-type">Document processing &amp; automation</p>
+            <h3>Catch the mismatch before an invoice posts.</h3>
+            <p>AI reads the supplier’s invoice. A matching rule compares the extracted items and prices to the purchase order. Finance sees the difference beside the original figures and decides whether to release the entry.</p>
+            <p class="exhibit-delivery"><strong>What we build</strong> Invoice intake, purchase-order matching, and a review queue for exceptions.</p>
+            <a class="research-link" href="https://cloud.google.com/blog/products/ai-machine-learning/reducing-invoice-processing-with-document-ai">How FibroGen handles invoice exceptions <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="specimen ledger-scene">
+            <div class="ledger-paper"><p class="artifact-label">Invoice reconciliation</p><h4>Monitor stands</h4><dl class="ledger-lines"><div><dt>Purchase order · 12 × $25</dt><dd>$300.00</dd></div><div><dt>Supplier invoice</dt><dd>$340.00</dd></div></dl><div class="ledger-difference"><span>Unexplained difference</span><strong>$40.00</strong></div><p class="ledger-action">Held for accounts payable review</p></div>
+          </div>
+        </article>
+        <a class="button button-dark service-link examples-cta" data-service="AI consulting" href="#contact">Discuss a workflow <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">

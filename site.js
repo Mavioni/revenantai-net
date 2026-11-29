@@ -78,98 +78,6 @@ for (const stage of document.querySelectorAll('.stage')) {
   });
 }
 
-const sampleCases = [
-  {
-    "key": "quote",
-    "label": "Customer inquiry",
-    "source": "Website inquiry",
-    "input": "“Could you paint our six-room office next Friday? We need a price before we can book.”",
-    "draft": "“Thanks for reaching out. Could you send approximate room sizes and let us know when the office is available for a walkthrough? We’ll check the schedule and prepare an estimate.”",
-    "note": "The room count is known. Surface area, site access, and crew availability still need confirmation.",
-    "question": "What should the estimator do?",
-    "choices": [
-      "Send the follow-up",
-      "Promise a Friday start"
-    ],
-    "results": [
-      "Ready for review and send. The draft asks for the details an estimator needs before quoting or reserving a crew.",
-      "Check the schedule first. The inquiry gives a preferred date, but it doesn’t establish that a crew is available."
-    ],
-    "measure": "Time to first reply and how often an estimator edits the draft."
-  },
-  {
-    "key": "handbook",
-    "label": "Staff question",
-    "source": "Staff question & sample policy",
-    "input": "“Can I expense an airport taxi?”\n\nTravel guide, §4.2 — Ground transport for business travel is reimbursable with an itemized receipt.",
-    "draft": "“Yes, for business travel. Keep your itemized receipt and attach it to the expense report. The receipt requirement is in Travel guide §4.2.”",
-    "note": "The source confirms the expense and receipt rule. It gives no instructions for filing an expense report.",
-    "question": "Which answer should the team publish?",
-    "choices": [
-      "Publish the full draft",
-      "Keep only the sourced guidance"
-    ],
-    "results": [
-      "One sentence needs checking. The sample guide says nothing about attaching a receipt to an expense report. Verify that instruction first.",
-      "Use the supported answer. Business travel is covered with an itemized receipt. Link §4.2 and ask finance about submission steps."
-    ],
-    "measure": "Share of answers supported by the cited policy and questions routed to a policy owner."
-  },
-  {
-    "key": "invoice",
-    "label": "Invoice intake",
-    "source": "Invoice & purchase order",
-    "input": "Invoice INV-1048\n12 monitor stands at $25 each\nInvoice total   $340\n\nPurchase order PO-77\n12 monitor stands   $300",
-    "draft": "Invoice INV-1048 matches purchase order PO-77 on item, quantity, and unit price. The stated invoice total is $40 higher than the line items.",
-    "note": "12 × $25 = $300. The sample invoice has no separate freight or tax line to explain the difference.",
-    "question": "What should accounts payable do?",
-    "choices": [
-      "Post the $340 total",
-      "Hold for clarification"
-    ],
-    "results": [
-      "The $40 difference is unresolved. Posting now would carry it into the books without an explanation.",
-      "Hold the entry. Ask the supplier to explain the extra $40 or send a corrected invoice before posting."
-    ],
-    "measure": "Field accuracy and discrepancies caught before posting."
-  }
-];
-const workbench = document.querySelector('.workbench');
-const casePicker = workbench.querySelector('.case-picker');
-const decisions = [...workbench.querySelectorAll('[data-decision]')];
-const feedback = workbench.querySelector('.decision-result');
-let currentCase = sampleCases[0];
-
-function showCase() {
-  const selected = casePicker.querySelector('input:checked');
-  currentCase = sampleCases.find(item => item.key === selected.value);
-  for (const field of ['source','input','draft','note','question','measure']) {
-    document.querySelector('#case-' + field).textContent = currentCase[field];
-  }
-  decisions.forEach((button, index) => {
-    button.textContent = currentCase.choices[index];
-    button.setAttribute('aria-pressed', 'false');
-  });
-  feedback.textContent = '';
-}
-
-casePicker.hidden = false;
-workbench.querySelector('.case-review').hidden = false;
-casePicker.addEventListener('change', () => {
-  showCase();
-  const papers = workbench.querySelector('.case-papers');
-  if (!motionPreference.matches && papers.animate) {
-    papers.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 260 });
-  }
-});
-decisions.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    decisions.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    feedback.textContent = currentCase.results[index];
-  });
-});
-window.addEventListener('pageshow', showCase);
-
 const scenes = [...document.querySelectorAll('[data-scene]')];
 const root = document.documentElement;
 const readingLine = document.querySelector('.reading-line');
@@ -242,7 +150,6 @@ function configureMotion() {
     sizeObserver ??= new ResizeObserver(invalidateLayout);
     sizeObserver.observe(document.body);
     sizeObserver.observe(document.querySelector('.stage-list'));
-    sizeObserver.observe(workbench);
   }
 }
 
