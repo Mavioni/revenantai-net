@@ -44,3 +44,15 @@ document.querySelector('#copy').addEventListener('click', async () => {
     status.textContent = 'Clipboard access was unavailable. You can open an email draft or copy your description manually.';
   }
 });
+
+if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('[data-motion]').forEach(element => observer.observe(element));
+}
