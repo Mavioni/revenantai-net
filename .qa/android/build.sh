@@ -1,7 +1,8 @@
-set -euo pipefail
+set -euxo pipefail
 mkdir -p /tmp/revqa/{res,assets/images,classes,dex}
 BT=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1)
+JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+if [[ ! -f "$JAR" ]]; then JAR=$(find "$ANDROID_HOME/platforms" -name android.jar | sort -V | tail -1); fi
 cp index.html site.js site.css *.svg /tmp/revqa/assets/
 cp images/*.jpg /tmp/revqa/assets/images/
 cp .qa/android/probe.js /tmp/revqa/assets/
