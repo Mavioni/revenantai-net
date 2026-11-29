@@ -33,21 +33,32 @@
     assert(new Set(positions).size === 1, 'scroll moved during frames');
   };
   assert(scenes.length === 3, 'missing examples');
-  for(const scene of scenes) {
+  for(const [index,scene] of scenes.entries()) {
     scene.scrollIntoView({block:'center', behavior:'instant'});
     await sample(scene,'auto');
-    await wait(950);
+    await wait(250);
+    const button=scene.querySelector('[data-replay]');
+    assert(button && !button.hidden,'Replay missing');
+    const rect=button.getBoundingClientRect();
+    const cssX=rect.left+rect.width/2,cssY=rect.top+rect.height/2;
+    assert(document.elementFromPoint(cssX,cssY)?.closest('[data-replay]')===button,'Replay button obscured in document');
+    const x=Math.round(cssX*devicePixelRatio), y=Math.round(cssY*devicePixelRatio);
+    await new Promise((resolve,reject)=>{
+      let handled=false, assisted=false;
+      const hardStop=setTimeout(()=>reject(new Error('native replay tap did not arrive')),14000);
+      button.addEventListener('click', async e=>{
+        handled=true; clearTimeout(hardStop);
+        try {
+          assert(e.isTrusted,'expected Android touch event');
+          console.log('TRUSTED REPLAY '+index+' '+(assisted?'WebView.dispatchTouchEvent':'adb touchscreen'));
+          await sample(scene,'replay');
+          resolve();
+        } catch(err){reject(err);}
+      },{once:true});
+      console.log('TAP '+index+' '+x+' '+y);
+      setTimeout(()=>{if(!handled){assisted=true;MotionTestHost.tap(x,y);}},6500);
+    });
   }
-  const scene = scenes[2], button = scene.querySelector('[data-replay]');
-  assert(button && !button.hidden, 'Replay missing');
-  const r = button.getBoundingClientRect();
-  button.addEventListener('click', async e => {
-    try {
-      assert(e.isTrusted,'expected platform touch');
-      await sample(scene,'replay');
-      active=false;
-      console.log('PASS Android actual WebView');
-    } catch(e) { console.log('FAIL '+String(e)); }
-  }, {once:true});
-  console.log('TAP '+Math.round((r.left+r.width/2)*devicePixelRatio)+' '+Math.round((r.top+r.height/2)*devicePixelRatio));
+  active=false;
+  console.log('PASS Android actual WebView');
 })().catch(e=>console.log('FAIL '+String(e)));

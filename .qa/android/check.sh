@@ -5,6 +5,9 @@ adb shell dumpsys webviewupdate | head -30
 adb shell wm size 420x860
 adb shell wm density 160
 adb shell settings put secure immersive_mode_confirmations confirmed
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put secure anr_show_background 0
+adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
 adb install -r /tmp/revqa/qa.apk
 adb shell input keyevent KEYCODE_WAKEUP
 adb shell wm dismiss-keyguard
@@ -18,14 +21,16 @@ adb logcat -c
 adb shell am start -W net.revenantai.qa/.Main
 adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
 trap 'adb logcat -d -s MotionQA:I AndroidRuntime:E' EXIT
-tapped=0
+tapped=''
 for i in $(seq 1 100); do
   lines=$(adb logcat -d -s MotionQA:I)
   if [[ "$lines" == *"PASS Android"* ]]; then exit 0; fi
   if [[ "$lines" == *"FAIL "* ]]; then exit 1; fi
-  if [[ "$tapped" == 0 && "$lines" =~ TAP[[:space:]]([0-9]+)[[:space:]]([0-9]+) ]]; then
+  tap_line=$(echo "$lines" | grep -E 'MotionQA: TAP ' | tail -1 || true)
+  if [[ "$tap_line" != "$tapped" && "$tap_line" =~ TAP[[:space:]][0-9]+[[:space:]]([0-9]+)[[:space:]]([0-9]+) ]]; then
     adb shell input tap "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
-    tapped=1
+    tapped="$tap_line"
+    adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
   fi
   sleep 1
 done

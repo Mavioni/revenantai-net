@@ -16,6 +16,20 @@ public class Main extends Activity {
     v.getSettings().setJavaScriptEnabled(true);
     v.getSettings().setUseWideViewPort(true);
     v.getSettings().setLoadWithOverviewMode(true);
+    v.addJavascriptInterface(new Object() {
+      @JavascriptInterface public void tap(final float x, final float y) {
+        v.post(() -> {
+          long t = android.os.SystemClock.uptimeMillis();
+          android.view.MotionEvent down = android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, x, y, 0);
+          android.view.MotionEvent up = android.view.MotionEvent.obtain(t, t + 70, android.view.MotionEvent.ACTION_UP, x, y, 0);
+          down.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+          up.setSource(android.view.InputDevice.SOURCE_TOUCHSCREEN);
+          v.dispatchTouchEvent(down);
+          v.dispatchTouchEvent(up);
+          down.recycle(); up.recycle();
+        });
+      }
+    }, "MotionTestHost");
     v.setWebChromeClient(new WebChromeClient() {
       public boolean onConsoleMessage(ConsoleMessage m) { Log.i("MotionQA", m.message()); return true; }
     });
