@@ -14,8 +14,8 @@
   <meta property="og:image:alt" content="A spiral of green glass inspired by the Revenant A.I. mark">
   <link rel="canonical" href="https://revenantai.net/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-  <link rel="stylesheet" href="./site.css?v=5">
-  <script src="./site.js?v=5" defer></script>
+  <link rel="stylesheet" href="./site.css?v=6">
+  <script src="./site.js?v=6" defer></script>
 </head>
 <body>
   <div class="reading-line" aria-hidden="true"></div>
@@ -37,10 +37,10 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Independent AI &amp; web studio</p>
         <h1 id="headline">Software built around <em>your business.</em></h1>
-        <p class="lede">We build custom websites, web applications, and AI workflows that take work off your team’s plate and make it easier for customers to work with you.</p>
+        <p class="lede">We build websites, web apps, and AI tools for the work behind them. Give customers a faster first reply, help employees find answers in your handbook, or turn incoming documents into records your team can review.</p>
         <div class="actions">
           <a class="button button-dark" href="#contact">Discuss your project <span aria-hidden="true">↗</span></a>
-          <a class="quiet-link" href="#services">Explore services <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="#process">See how we work <span aria-hidden="true">↓</span></a>
         </div>
       </div>
 
@@ -79,31 +79,48 @@
     </section>
 
     <section class="section shell process" id="process" aria-labelledby="process-title">
-      <div>
+      <div class="process-intro">
         <p class="eyebrow"><span></span> Our process</p>
-        <h2 id="process-title">Know what you’re getting at every step.</h2>
-        <p>We start by understanding the problem and agree on a scope before development begins.</p>
+        <h2 id="process-title">From a daily task to a working AI tool.</h2>
+        <p>Start with a piece of work you know well. We build a small pilot with your team, test it on real examples, and use the results to decide together whether to roll it out.</p>
+      </div>
+      <div class="stage-list">
+          <details class="stage" open>
+            <summary><span class="stage-number" aria-hidden="true">01</span><span>Walk us through one task</span></summary>
+            <div class="stage-body"><h3>Bring a typical example</h3><p>Show us a real inquiry, a document, or a question your team answers every week. Walk us through who handles it, which tools they open, and where they lose time.</p><p><strong>You receive</strong> A map of the current workflow and a recommendation on where AI or simpler automation would help.</p></div>
+          </details>
+          <details class="stage">
+            <summary><span class="stage-number" aria-hidden="true">02</span><span>Decide what success looks like</span></summary>
+            <div class="stage-body"><h3>Agree on a small pilot</h3><p>We choose a set of sample cases with you, including awkward ones. Together we decide what the tool may access, who checks its work, and what counts as a good result.</p><p><strong>You receive</strong> A written scope, a measure of success, and an estimate you can review before committing to a build.</p></div>
+          </details>
+          <details class="stage">
+            <summary><span class="stage-number" aria-hidden="true">03</span><span>Try it on familiar work</span></summary>
+            <div class="stage-body"><h3>Review a working prototype</h3><p>Your team compares the prototype’s output with how you handle the same cases today. We record errors, adjust the workflow, and test what happens when information is missing.</p><p><strong>You receive</strong> A working pilot and a record of what passed, what needs attention, and whether it is ready to launch.</p></div>
+          </details>
+          <details class="stage">
+            <summary><span class="stage-number" aria-hidden="true">04</span><span>Put it into daily use</span></summary>
+            <div class="stage-body"><h3>Connect the tools and train the team</h3><p>Once you approve the pilot, we connect the agreed systems, train the people who will use them, and walk through how to review errors or switch back to the manual process.</p><p><strong>You receive</strong> The agreed integration, a handoff guide, and a named owner on your team for day-to-day review.</p></div>
+          </details>
       </div>
       <figure class="example" data-scene="workflow" aria-labelledby="example-title">
         <figcaption>
-          <div><p class="figure-kicker">Illustrative workflow</p><h3 id="example-title">From inquiry to reply</h3></div>
+          <div><p class="figure-kicker">Example AI workflow</p><h3 id="example-title">From inquiry to reply</h3></div>
           <span class="figure-mark" aria-hidden="true"><img src="./mark.svg?v=3" alt="" width="40" height="40"></span>
         </figcaption>
+        <div class="example-picker" hidden>
+          <label for="example-choice">Explore a use case</label>
+          <select id="example-choice"><option value="0">Customer inquiries</option><option value="1">Internal knowledge</option><option value="2">Invoice intake</option></select>
+        </div>
         <div class="diagram">
           <ol class="nodes">
-            <li><span class="step-tag" aria-hidden="true">↳</span><div><strong>Customer submits an inquiry</strong><small>Request received through your website</small></div></li>
-            <li><span class="step-tag" aria-hidden="true">✧</span><div><strong>AI summarizes and drafts</strong><small>Details extracted for your team</small></div></li>
-            <li><span class="step-tag" aria-hidden="true">✓</span><div><strong>Your team reviews and sends</strong><small>A person owns the final response</small></div></li>
+                <li><span class="step-tag" aria-hidden="true">↳</span><div><strong>A customer asks for a quote</strong><small>Your website collects the request and contact details.</small></div></li>
+                <li><span class="step-tag" aria-hidden="true">✧</span><div><strong>AI drafts a follow-up</strong><small>The draft summarizes the job and asks for missing details.</small></div></li>
+                <li><span class="step-tag" aria-hidden="true">✓</span><div><strong>Your team approves the reply</strong><small>A person confirms the scope and price before sending.</small></div></li>
           </ol>
         </div>
-        <div class="figure-footer"><span><i></i> Human review before sending</span><span>Customer intake</span></div>
+        <div class="example-measure"><strong>What we’d measure</strong><span>Time to first reply and edits per draft.</span></div>
       </figure>
-      <ol class="process-list">
-        <li><h3>Discovery</h3><p>Walk through the current process, who uses it, and what would make it better.</p></li>
-        <li><h3>Scope</h3><p>Agree on priorities, deliverables, and how we’ll decide the work is ready.</p></li>
-        <li><h3>Build &amp; test</h3><p>Review progress as we go and test the workflows your team will rely on.</p></li>
-        <li><h3>Launch &amp; handoff</h3><p>Deploy the work and walk your team through how to use and maintain it.</p></li>
-      </ol>
+      <a class="quiet-link service-link process-cta" data-service="AI consulting" href="#contact">Discuss an AI pilot <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
