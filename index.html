@@ -14,10 +14,11 @@
   <meta property="og:image:alt" content="A spiral of green glass inspired by the Revenant A.I. mark">
   <link rel="canonical" href="https://revenantai.net/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
-  <link rel="stylesheet" href="./site.css?v=4">
-  <script src="./site.js?v=4" defer></script>
+  <link rel="stylesheet" href="./site.css?v=5">
+  <script src="./site.js?v=5" defer></script>
 </head>
 <body>
+  <div class="reading-line" aria-hidden="true"></div>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell masthead">
@@ -43,10 +44,11 @@
         </div>
       </div>
 
-      <div class="hero-art">
+      <div class="hero-art" data-scene="hero">
         <img src="./images/hero-1200.jpg" srcset="./images/hero-600.jpg 600w, ./images/hero-1200.jpg 1200w"
           sizes="(max-width: 850px) 100vw, (max-width: 1260px) 47vw, 570px" width="1200" height="800"
           fetchpriority="high" alt="Translucent green glass hexagons spiral around an open center, echoing the Revenant mark.">
+        <div class="aperture-seal" aria-hidden="true"><img src="./mark.svg?v=3" width="44" height="44" alt=""></div>
       </div>
     </section>
 
@@ -57,17 +59,17 @@
           <p>Start with a website, an internal tool, or a process that takes too much time. We’ll define the work around what your team actually needs.</p>
         </div>
         <div class="service-list">
-          <article class="service">
+          <article class="service" data-scene="service">
             <div><h3>AI consulting <br>&amp; integration</h3><a class="quiet-link service-link" data-service="AI consulting" href="#contact">Discuss AI integration <span aria-hidden="true">↗</span></a></div>
             <p>Figure out where AI can save time, then test it on real work. We help you choose the right tools and decide where people need to review the output.</p>
             <ul aria-label="AI integration use cases"><li>Knowledge assistants</li><li>Document processing</li><li>Customer inquiry triage</li></ul>
           </article>
-          <article class="service">
+          <article class="service" data-scene="service">
             <div><h3>Custom websites <br>&amp; web applications</h3><a class="quiet-link service-link" data-service="Web development" href="#contact">Discuss web development <span aria-hidden="true">↗</span></a></div>
             <p>Make it easier for customers to find you, request a quote, or manage their account. We also build internal tools that fit the work your team does every day.</p>
             <ul aria-label="Web development use cases"><li>Business websites</li><li>Customer portals</li><li>Dashboards and internal tools</li></ul>
           </article>
-          <article class="service">
+          <article class="service" data-scene="service">
             <div><h3>Workflow <br>automation</h3><a class="quiet-link service-link" data-service="Workflow automation" href="#contact">Discuss automation <span aria-hidden="true">↗</span></a></div>
             <p>Connect the tools you already use so your team spends less time copying information, chasing follow-ups, and assembling routine reports.</p>
             <ul aria-label="Workflow automation use cases"><li>Intake and follow-ups</li><li>Recurring reporting</li><li>Syncing data across tools</li></ul>
@@ -82,7 +84,7 @@
         <h2 id="process-title">Know what you’re getting at every step.</h2>
         <p>We start by understanding the problem and agree on a scope before development begins.</p>
       </div>
-      <figure class="example" data-motion aria-labelledby="example-title">
+      <figure class="example" data-scene="workflow" aria-labelledby="example-title">
         <figcaption>
           <div><p class="figure-kicker">Illustrative workflow</p><h3 id="example-title">From inquiry to reply</h3></div>
           <span class="figure-mark" aria-hidden="true"><img src="./mark.svg?v=3" alt="" width="40" height="40"></span>
@@ -106,10 +108,11 @@
 
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="shell about-inner">
-        <div class="studio-photo" data-motion>
+        <div class="studio-photo" data-scene="studio">
           <img src="./images/desk-1200.jpg" srcset="./images/desk-600.jpg 600w, ./images/desk-1200.jpg 1200w"
             sizes="(max-width: 630px) 100vw, (max-width: 1260px) 46vw, 560px" loading="lazy" decoding="async"
             width="1200" height="800" alt="Pencil wireframes show how a single website layout adapts from desktop to phone.">
+          <div class="blueprint-layer" aria-hidden="true"></div>
         </div>
         <div class="studio-copy"><p class="eyebrow"><span></span> About the studio</p><h2 id="about-title">Revenant A.I. LLC</h2>
           <p>We’re an independent technology studio for founders and growing businesses. We design the website your customers see and build the tools your team uses behind it.</p>
