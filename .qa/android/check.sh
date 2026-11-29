@@ -18,7 +18,7 @@ adb shell dumpsys power | grep -E 'Wakefulness=|Display Power:' || true
 adb shell settings put global animator_duration_scale 1
 sleep 10
 adb logcat -c
-adb shell am start -W net.revenantai.qa/.Main
+adb shell am start --display 0 -W net.revenantai.qa/.Main
 adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
 trap 'adb logcat -d -s MotionQA:I AndroidRuntime:E' EXIT
 tapped=''
@@ -27,8 +27,8 @@ for i in $(seq 1 100); do
   if [[ "$lines" == *"PASS Android"* ]]; then exit 0; fi
   if [[ "$lines" == *"FAIL "* ]]; then exit 1; fi
   tap_line=$(echo "$lines" | grep -E 'MotionQA: TAP ' | tail -1 || true)
-  if [[ "$tap_line" != "$tapped" && "$tap_line" =~ TAP[[:space:]][0-9]+[[:space:]]([0-9]+)[[:space:]]([0-9]+) ]]; then
-    adb shell input tap "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}"
+  if [[ "$tap_line" != "$tapped" && "$tap_line" =~ TAP[[:space:]][0-9]+[[:space:]]([0-9]+)[[:space:]]([0-9]+)[[:space:]]([0-9]+) ]]; then
+    adb shell input -d "${BASH_REMATCH[1]}" tap "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}"
     tapped="$tap_line"
     adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' || true
   fi

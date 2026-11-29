@@ -1,5 +1,5 @@
 (async () => {
-  if(window.__androidMotionProbe) return;
+  if(document.hidden || window.__androidMotionProbe) return;
   window.__androidMotionProbe=true;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
@@ -15,6 +15,7 @@
     if(document.visibilityState==='visible' && document.hasFocus() && count-lastCount>=8) break;
   }
   console.log('WARMUP '+JSON.stringify({frames:count, focus:document.hasFocus(), visibility:document.visibilityState, time:document.timeline.currentTime}));
+  if(document.hidden) return;
   assert(count>=5, 'Android screen draw loop unavailable during startup');
   const scenes = [...document.querySelectorAll('.specimen')];
   const sample = async (scene, mode) => {
@@ -57,7 +58,7 @@
           resolve();
         } catch(err){reject(err);}
       },{once:true});
-      console.log('TAP '+index+' '+x+' '+y);
+      console.log('TAP '+index+' '+MotionTestHost.displayId()+' '+(x+MotionTestHost.offset(true))+' '+(y+MotionTestHost.offset(false)));
       setTimeout(()=>{if(!handled){assisted=true;MotionTestHost.tap(x,y);}},6500);
     });
   }
