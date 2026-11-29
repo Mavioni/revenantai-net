@@ -8,6 +8,9 @@ import java.util.Scanner;
 public class Main extends Activity {
   public void onCreate(Bundle state) {
     super.onCreate(state);
+    setShowWhenLocked(true);
+    setTurnScreenOn(true);
+    getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY);
     WebView v = new WebView(this);
     v.getSettings().setJavaScriptEnabled(true);

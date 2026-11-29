@@ -3,7 +3,12 @@ adb shell getprop ro.build.version.release
 adb shell getprop ro.product.model
 adb shell dumpsys webviewupdate | head -30
 adb install -r /tmp/revqa/qa.apk
+adb shell input keyevent KEYCODE_WAKEUP
+adb shell wm dismiss-keyguard
 adb shell input keyevent 82
+adb shell svc power stayon true
+adb shell settings put system screen_off_timeout 1800000
+adb shell dumpsys power | grep -E 'Wakefulness=|Display Power:' || true
 adb shell settings put global animator_duration_scale 1
 adb logcat -c
 adb shell am start -W net.revenantai.qa/.Main
