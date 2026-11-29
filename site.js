@@ -100,6 +100,11 @@ function measureScenes() {
     let end = top + rect.height - height * .22;
     if (scene.dataset.scene === 'hero') start = Math.max(0, top - height * .76);
     if (scene.dataset.scene === 'service') end = top - height * .48;
+    // Time the reveal to the illustrated document, which sits below the copy on phones.
+    if (scene.dataset.scene === 'specimen') {
+      start = top - height * .84;
+      end = top + Math.min(rect.height, height) * .8 - height * .34;
+    }
     return { scene, start, length: Math.max(1, end - start) };
   });
   layoutChanged = false;
