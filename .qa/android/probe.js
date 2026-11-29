@@ -1,4 +1,6 @@
 (async () => {
+  if(window.__androidMotionProbe) return;
+  window.__androidMotionProbe=true;
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const assert = (ok, message) => { if (!ok) throw new Error(message); };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

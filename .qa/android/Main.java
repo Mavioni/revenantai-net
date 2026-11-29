@@ -36,7 +36,8 @@ public class Main extends Activity {
     v.setWebViewClient(new WebViewClient() {
       public void onPageFinished(WebView view, String url) {
         try (Scanner sc = new Scanner(getAssets().open("probe.js"), "UTF-8")) {
-          view.evaluateJavascript(sc.useDelimiter("\\A").next(), null);
+          String probe = sc.useDelimiter("\\A").next();
+          view.postDelayed(() -> view.evaluateJavascript(probe, null), 12000);
         } catch(Exception e) { Log.e("MotionQA", "FAIL " + e); }
       }
     });
