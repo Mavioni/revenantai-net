@@ -1,0 +1,26 @@
+name: Verify mobile artwork motion
+on:
+  push:
+    branches:
+      - qa/mobile-motion-v10
+permissions:
+  contents: read
+jobs:
+  phone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install matching browser driver
+        run: npm install --prefix /tmp/revenant-browser-qa --no-audit --no-fund --ignore-scripts playwright@1.56.1
+      - name: Check entry, reversal and reduced-motion replay
+        run: node .github/qa/mobile-motion.cjs ${{ matrix.engine }}
